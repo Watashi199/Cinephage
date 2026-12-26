@@ -16,6 +16,7 @@
 		updateExternalUrl,
 		updateArrCompatEnabled
 	} from '#lib/api/settings.js';
+	import InstallCountSection from './InstallCountSection.svelte';
 	import MailServerSection from './MailServerSection.svelte';
 
 	let { data }: { data: LayoutData } = $props();
@@ -579,6 +580,10 @@
 			</div>
 		</div>
 	</SettingsSection>
+
+	{#if data.installCount}
+		<InstallCountSection status={data.installCount} />
+	{/if}
 </SettingsPage>
 
 <!-- Regenerate API Key Confirmation -->

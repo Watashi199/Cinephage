@@ -10,6 +10,7 @@ import { eq } from 'drizzle-orm';
 import { getMetadataProviderConfig } from '#lib/server/metadata/provider-settings.js';
 import { isArrCompatEnabled } from '#lib/server/arr/arrCompatSettings.js';
 import { getMailServerPublic } from '#lib/server/settings/mail-server.js';
+import { getInstallCountStatus } from '#lib/server/install-count/InstallCountService.js';
 import { getTraktApp } from '#lib/server/trakt/TraktClient.js';
 import { getResetBaseUrl } from '#lib/server/auth/password-reset.js';
 
@@ -51,7 +52,10 @@ export const load: LayoutServerLoad = async ({ request, locals }) => {
 		// Reset links need a configured address; the mail section says when it is missing.
 		const resetLinkReady = (await getResetBaseUrl()) !== null;
 
+		const installCount = await getInstallCountStatus();
+
 		return {
+			installCount,
 			mainApiKey,
 			streamingApiKey,
 			externalUrl,
@@ -80,6 +84,7 @@ export const load: LayoutServerLoad = async ({ request, locals }) => {
 	} catch (err) {
 		logger.error({ err, component: 'SystemSettingsPage' }, 'Error loading system settings');
 		return {
+			installCount: null,
 			mainApiKey: null,
 			streamingApiKey: null,
 			externalUrl: null,
